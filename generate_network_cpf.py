@@ -2,14 +2,18 @@
 
 import pandas as pd
 import duckdb
+import os
 import sys
+
+# nome do arquivo gerado: o CPF nunca entra no nome (REDE_NOME=wanderley python3 ...)
+NOME = os.environ.get("REDE_NOME", "pessoa")
 from pathlib import Path
 
 def generate_network_for_cpf(cpf_cnpj_socio):
     """Generate network.csv starting from a specific CPF/CNPJ socio"""
     
     # Configuration
-    output_file = f"output/network_{cpf_cnpj_socio}.csv"
+    output_file = f"output/network_{NOME}.csv"
     db_path = "/Users/polux/Projetos/empresas/db/empresas.duckdb"
     
     # Validate database

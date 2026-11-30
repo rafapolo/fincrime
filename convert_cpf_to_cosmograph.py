@@ -3,13 +3,17 @@
 import pandas as pd
 import json
 from collections import defaultdict
+import os
 import sys
+
+# nome do arquivo gerado: o CPF nunca entra no nome (REDE_NOME=wanderley python3 ...)
+NOME = os.environ.get("REDE_NOME", "pessoa")
 
 def convert_cpf_network_to_cosmograph(cpf):
     """Convert CPF network CSV to Cosmograph JSON format"""
     
     # Load the network for the specific CPF
-    csv_file = f'output/network_{cpf}.csv'
+    csv_file = f'output/network_{NOME}.csv'
     df = pd.read_csv(csv_file)
     print(f"Converting {len(df)} relationships to Cosmograph format...")
     
@@ -81,7 +85,7 @@ def convert_cpf_network_to_cosmograph(cpf):
     }
     
     # Save as JSON
-    output_file = f'output/network_{cpf}_cosmograph.json'
+    output_file = f'output/network_{NOME}_cosmograph.json'
     with open(output_file, 'w', encoding='utf-8') as f:
         json.dump(graph_data, f, ensure_ascii=False, separators=(',', ':'))
     

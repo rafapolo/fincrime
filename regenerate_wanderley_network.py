@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 
 import subprocess
+import os
 import sys
+
+NOME = os.environ.setdefault("REDE_NOME", "wanderley")
 from pathlib import Path
 
 def regenerate_wanderley_network():
@@ -41,8 +44,8 @@ def regenerate_wanderley_network():
     print(result2.stdout)
     
     # Check if output files exist
-    csv_file = Path(f"output/network_{cpf}.csv")
-    json_file = Path(f"output/network_{cpf}_cosmograph.json")
+    csv_file = Path(f"output/network_{NOME}.csv")
+    json_file = Path(f"output/network_{NOME}_cosmograph.json")
     
     if csv_file.exists() and json_file.exists():
         print(f"\n✅ Successfully generated network files:")
