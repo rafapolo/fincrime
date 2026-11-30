@@ -7,7 +7,7 @@ from pathlib import Path
 def regenerate_wanderley_network():
     """Regenerate the Wanderley network with qualificacao_socio data"""
     
-    cpf = "***.408.547-**"  # Eduardo Monteiro Wanderley
+    cpf = sys.argv[1]  # CPF da pessoa, 11 dígitos: passe na linha de comando, nunca no código
     
     print("Regenerating Wanderley network with qualificacao_socio data...")
     print(f"CPF: {cpf}")
